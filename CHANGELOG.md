@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.3.4] (2026-07-07)
+
+### Security fixes affecting the v1.3.3 binaries
+- Fixed the flasher panel crash in `gui_qt`. A missing `QSpinBox` import caused a `NameError`.
+  Removed two unused imports.
+- Fixed two remotely accessible web issues, a wildcard CORS policy and CR/LF command injection
+  in the web UI and serial bridge.
+- Command `build()` now checks integer, choice and required arguments. Fixed a race by making the
+  esptool busy check and reservation atomic. Added a warning for non-localhost binds and restricted
+  the log directory to `$HOME`.
+- `send()` now handles concurrent disconnects. Limited serial writes and the read buffer and added
+  a reconnect guard.
+- Bounded chip detection, ensured the flasher reaps the esptool child and rejected invalid bundle
+  offsets. Corrected P4/H4 bootloader offset to `0x2000` and C61 to `0x0` (matched to the uf_core SSOT); dropped a
+  dead esp32c5 branch. Bounded AP/Station table rendering; enforced the updater timeout; fixed a capture-handle leak.
+
+### Changed
+- Packaging: added a `suicide` optional-deps extra (`nvs-partition-gen`), folded into `all`.
+- Updated LxveLabs contacts, including `discord.gg/lxvelabs` + Proton emails (business `LxveLabs@proton.me` /
+  direct `lxveace@proton.me`); README leads with `lxvelabs.com` and surfaces the PCBWay hardware collaboration.
+  Added a GitHub Sponsors link.
+
 ## [1.3.3] (2026-07-01)
 
 ### Fixed
