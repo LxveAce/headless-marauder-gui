@@ -89,3 +89,22 @@ def test_read_loop_caps_unbounded_buffer():
 
     # the oversized partial line was flushed once (buffer reset), not grown without bound
     assert any(len(e) >= ctrl_mod._MAX_LINE_BYTES for e in emitted)
+
+
+def test_reader_death_clears_connected():
+    """A serial read error must clear _running so the UI stops showing a dead connection."""
+    ctrl = MarauderController(port="COMX", mock=False)
+    emitted = []
+    ctrl.subscribe(emitted.append)
+
+    class _DyingSer:
+        def read(self, _n):
+            raise serial.SerialException("device reports readiness to read but returned no data")
+
+    ctrl.ser = _DyingSer()
+    ctrl._running = True
+    assert ctrl.connected is True
+    ctrl._read_loop()                 # runs synchronously; the read raises → loop exits
+    assert ctrl._running is False
+    assert ctrl.connected is False    # the crux: no longer lies 'connected' after the reader dies
+    assert any("serial error" in ln for ln in emitted)
