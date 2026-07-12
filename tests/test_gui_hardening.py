@@ -75,3 +75,20 @@ def test_qt_flasher_probes_esptool_off_the_gui_thread(qapp, monkeypatch):
     FlasherDialog(w, _mock_controller())           # __init__ must return without blocking on the probe
     assert done.wait(5), "the esptool probe never ran"
     assert seen["ident"] != main_ident
+
+
+def test_qt_main_window_resyncs_button_after_external_disconnect(qapp):
+    """When esptool takes the port, the next poll must update both the button and status."""
+    from gui_qt.app import MainWindow
+
+    ctl = _mock_controller()
+    w = MainWindow(ctl)
+    ctl.connect()                                  # mock connect -> connected
+    w._drain()
+    assert w.connect_btn.text() == "Disconnect"
+
+    ctl.disconnect()                               # the flasher frees the port out-of-band
+    assert ctl.connected is False
+    w._drain()                                     # the fix: re-derive the button from ctl.connected
+    assert w.connect_btn.text() == "Connect"
+    assert "disconnected" in w.status.text()
