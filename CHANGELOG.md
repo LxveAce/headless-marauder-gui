@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Docs
+- Dropped a duplicated "Works with" list plus its stray
+  companion-rig references in `GUIDE.md`, and reworded the provisioner research digest to describe a generic
+  constrained host. No code or user-facing feature changed.
+
 ## [1.3.4] (2026-07-07)
 
 ### Security fixes affecting the v1.3.3 binaries
