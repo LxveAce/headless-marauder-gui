@@ -2,10 +2,37 @@
 
 ## [Unreleased]
 
+### Fixed
+- Fixed a critical PyInstaller bug. In the downloadable v1.3.4 builds, launching esptool reopened the
+  app. Every flash, erase and detect operation failed silently. Frozen builds now run esptool.
+- The Connect button and status now update when the flasher takes the port and drops the serial connection.
+- Opening the flasher could freeze the UI. Console output now has a limit, and the app guards against
+  closing the window during a flash.
+- Fixed a race in the serial reader. When the thread died, the web tables could stop updating and the
+  status could still say "connected".
+- Fixed a crash in the Suicide provisioning GUI. The `build_bundle` wrapper had stopped forwarding
+  `flash_passes` and `fast_wipe`.
+
+### Security
+- The provisioner clamps `sd_passes`, `flash_passes`, `arm_pin` and `max_att` to
+  the NVS `u8` range before they're written, and the suicide password is NUL-safe. `build_bundle` now enforces the
+  same `validate_password` checks as the CLI (an armed board could otherwise self-wipe on a malformed password) and
+  uses a fresh output dir per call; the web deadman/armed integer parsing is guarded too.
+- Blocked connections during flashing, improved list routing and SSID parsing, and removed a
+  duplicate git `safe.directory` entry.
+
+### Changed
+- Releases now publish a `SHA256SUMS.txt` so downloads can be integrity-checked (`sha256sum -c`).
+- The `suicide` provisioner package is bundled into the PyInstaller build.
+
 ### Docs
-- Dropped a duplicated "Works with" list plus its stray
-  companion-rig references in `GUIDE.md`, and reworded the provisioner research digest to describe a generic
-  constrained host. No code or user-facing feature changed.
+- Cut the duplicate "Works with" list
+  and companion rig references from `GUIDE.md`. The provisioner research now describes a generic
+  host with limited resources.
+- Updated the README layout, contact details and project information to match the LxveLabs standard.
+  Removed the "Production/Stable" claim and limited Status & Roadmap to the latest release.
+- Removed stray command output from `ARCHITECTURE.md` and fixed the partition CSV links in the
+  Suicide integration guide (`INTEGRATION.md`).
 
 ## [1.3.4] (2026-07-07)
 
