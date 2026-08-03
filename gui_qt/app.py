@@ -45,7 +45,10 @@ except ImportError as _e:  # PyQt5 not installed — give an actionable hint, no
         "  (or: pip install 'headless-marauder[qt]')\n"
         "No PyQt5? The Textual TUI needs no Qt:  headless-marauder-tui\n"
     )
-    sys.exit(1)
+    # pytest.importorskip can handle ImportError. SystemExit would stop collection.
+    if __name__ == "__main__":
+        sys.exit(1)
+    raise ImportError("Headless Marauder Qt GUI requires PyQt5 (pip install PyQt5)") from _e
 
 from marauder_core import (
     MarauderController, MarauderParser, CaptureLogger, commands, flasher, updater, __version__,
