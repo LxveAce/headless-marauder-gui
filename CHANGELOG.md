@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.3.5] (2026-08-08)
+
 ### Fixed
 - Fixed a critical PyInstaller bug. In the downloadable v1.3.4 builds, launching esptool reopened the
   app. Every flash, erase and detect operation failed silently. Frozen builds now run esptool.
@@ -164,6 +166,9 @@ Initial release.
 - `--mock` mode for dev/demo without hardware
 - MIT License
 
+[Unreleased]: https://github.com/LxveAce/headless-marauder-gui/compare/v1.3.5...HEAD
+[1.3.5]: https://github.com/LxveAce/headless-marauder-gui/releases/tag/v1.3.5
+[1.3.4]: https://github.com/LxveAce/headless-marauder-gui/releases/tag/v1.3.4
 [1.3.3]: https://github.com/LxveAce/headless-marauder-gui/releases/tag/v1.3.3
 [1.3.2]: https://github.com/LxveAce/headless-marauder-gui/releases/tag/v1.3.2
 [1.3.1]: https://github.com/LxveAce/headless-marauder-gui/releases/tag/v1.3.1
